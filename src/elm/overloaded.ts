@@ -324,9 +324,7 @@ export class Length extends Expression {
       return arg.length;
     }
     const typeSpecifier =
-      this.signature?.[0] ??
-      this.arg?.resultTypeSpecifier ??
-      (this.arg as any)?.asTypeSpecifier;
+      this.signature?.[0] ?? this.arg?.resultTypeSpecifier ?? (this.arg as any)?.asTypeSpecifier;
     return typeSpecifier?.type === ELM_LIST_TYPE_SPECIFIER ? 0 : null;
   }
 }
