@@ -1027,6 +1027,11 @@ describe('Length', () => {
   it('should return zero for a null list', async function () {
     (await this.nullValue.exec(this.ctx)).should.equal(0);
   });
+
+  it('should return zero for a null list reference', async function () {
+    should(await this.nullList.exec(this.ctx)).be.null();
+    (await this.nullListLength.exec(this.ctx)).should.equal(0);
+  });
 });
 
 describe('ToList', () => {
